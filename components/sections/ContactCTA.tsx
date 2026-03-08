@@ -9,7 +9,7 @@ interface ContactCTAProps {
 
 export default function ContactCTA({ availableForWork = true }: ContactCTAProps) {
   return (
-    <section className="py-24 bg-[#FFF0EB]">
+    <section id="contact" className="py-24 bg-[#FFF0EB]">
       <div className="mx-auto max-w-[1280px] px-6 md:px-10 xl:px-16">
         <FadeIn>
           <div className="flex flex-col items-start gap-8">
