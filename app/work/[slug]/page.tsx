@@ -28,12 +28,15 @@ export default async function CaseStudyPage({ params }: Props) {
   if (!project) notFound();
 
   const currentIndex = projects.findIndex((p) => p.slug === slug);
-  const nextProject = projects[(currentIndex + 1) % projects.length];
+  const nextProject =
+    projects.length > 1
+      ? projects[(currentIndex + 1) % projects.length]
+      : undefined;
 
   return (
     <>
       <CaseStudyHero project={project} />
-      <CaseStudyBody project={project} nextProject={nextProject !== project ? nextProject : undefined} />
+      <CaseStudyBody project={project} nextProject={nextProject} />
     </>
   );
 }

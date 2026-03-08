@@ -19,8 +19,7 @@ export default function ContactCTA({ availableForWork = true }: ContactCTAProps)
               </Badge>
             )}
 
-            <h2 className="font-display font-black text-ink leading-tight"
-              style={{ fontSize: "clamp(2.5rem, 7vw, 5rem)" }}>
+            <h2 className="font-display font-black text-ink leading-tight text-[2.5rem] sm:text-[3.5rem] md:text-[4rem] xl:text-[5rem]">
               Let&apos;s work<br />together.
             </h2>
 
@@ -28,12 +27,12 @@ export default function ContactCTA({ availableForWork = true }: ContactCTAProps)
               {social.email ? (
                 <a
                   href={`mailto:${social.email}`}
-                  className="inline-flex items-center gap-3 font-display text-lg md:text-xl font-bold text-[#FF4D00] hover:gap-5 transition-all duration-300 group"
+                  className="inline-flex items-center gap-3 font-display text-base md:text-xl font-bold text-[#FF4D00] hover:gap-5 transition-all duration-300 group break-all min-w-0"
                 >
-                  <span className="border-b-2 border-[#FF4D00] leading-none pb-1">
+                  <span className="border-b-2 border-[#FF4D00] leading-none pb-1 break-all">
                     {social.email}
                   </span>
-                  <span className="text-2xl group-hover:translate-x-2 transition-transform duration-300">→</span>
+                  <span className="text-2xl group-hover:translate-x-2 transition-transform duration-300 flex-shrink-0">→</span>
                 </a>
               ) : (
                 <p className="font-display text-xl font-bold text-ink/40">

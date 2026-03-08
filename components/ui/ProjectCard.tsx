@@ -11,7 +11,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Link href={`/work/${project.slug}`} className="group block focus:outline-none">
+    <Link href={`/work/${project.slug}`} className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00] focus-visible:ring-offset-2 rounded-2xl">
       <motion.article
         whileHover={{ y: -4 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
@@ -46,9 +46,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             <rect x="320" y="40" width="100" height="100" fill={project.accentColor} opacity="0.2" rx="2" />
           </svg>
 
-          {/* Hover overlay */}
-          <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/60 transition-all duration-300 flex items-center justify-center">
-            <span className="text-white font-display font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 tracking-wider uppercase">
+          {/* Hover/focus overlay */}
+          <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/60 group-focus-visible:bg-ink/60 transition-all duration-300 flex items-center justify-center">
+            <span className="text-white font-display font-bold text-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 tracking-wider uppercase">
               View Case Study →
             </span>
           </div>

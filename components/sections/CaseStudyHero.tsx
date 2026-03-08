@@ -18,8 +18,7 @@ export default function CaseStudyHero({ project }: CaseStudyHeroProps) {
             ))}
           </div>
 
-          <h1 className="font-display font-black text-ink leading-tight mb-6"
-            style={{ fontSize: "clamp(2.5rem, 7vw, 5.5rem)" }}>
+          <h1 className="font-display font-black text-ink leading-tight mb-6 text-[2.5rem] sm:text-[3.5rem] md:text-[4.5rem] xl:text-[5.5rem]">
             {project.title}
           </h1>
 

@@ -54,8 +54,7 @@ export default function Hero() {
           </p>
 
           {/* Name — headline */}
-          <h1 className="font-display font-black text-ink leading-[0.9] tracking-tight mb-6"
-            style={{ fontSize: "clamp(3.5rem, 10vw, 7rem)" }}>
+          <h1 className="font-display font-black text-ink leading-[0.9] tracking-tight mb-6 text-[3.2rem] sm:text-[4.5rem] md:text-[5.5rem] xl:text-[7rem]">
             Vivekita<br />Banyal
           </h1>
 

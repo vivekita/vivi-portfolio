@@ -73,13 +73,15 @@ export default function IllustrationGallery({ illustrations }: IllustrationGalle
               <div className="absolute inset-x-0 bottom-0 flex justify-between p-4">
                 <button
                   onClick={handlePrev}
-                  className="text-white/60 hover:text-white text-sm font-semibold transition-colors"
+                  aria-label="Previous illustration"
+                  className="text-white/60 hover:text-white text-sm font-semibold transition-colors min-w-[44px] min-h-[44px] flex items-center"
                 >
                   ← Prev
                 </button>
                 <button
                   onClick={handleNext}
-                  className="text-white/60 hover:text-white text-sm font-semibold transition-colors"
+                  aria-label="Next illustration"
+                  className="text-white/60 hover:text-white text-sm font-semibold transition-colors min-w-[44px] min-h-[44px] flex items-center justify-end"
                 >
                   Next →
                 </button>

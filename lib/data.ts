@@ -95,8 +95,8 @@ export const skills: string[] = [
 export const illustrations: Illustration[] = [];
 
 export const social: SocialLinks = {
-  email: "", // TODO: add email
-  linkedin: "", // TODO: add LinkedIn URL
+  email: "vivekitabanyal@gmail.com",
+  linkedin: "https://www.linkedin.com/in/vivekita-banyal-854551212/",
   behance: "https://www.behance.net/videsigns14",
   medium: "https://medium.com/@vivekitabanyal",
 };

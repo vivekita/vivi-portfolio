@@ -71,14 +71,18 @@ export default function Navbar() {
         {/* Mobile Nav */}
         <Sheet>
           <SheetTrigger
-            className="md:hidden"
             render={
-              <Button variant="ghost" size="icon" aria-label="Open menu" />
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Open menu"
+                className="md:hidden"
+              />
             }
           >
             <Menu className="h-5 w-5" />
           </SheetTrigger>
-          <SheetContent side="right" className="w-72 bg-base">
+          <SheetContent side="right" className="w-[min(18rem,85vw)] bg-base">
             <SheetTitle className="font-display text-base font-bold text-ink mb-8">
               Menu
             </SheetTitle>
