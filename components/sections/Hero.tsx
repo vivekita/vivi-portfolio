@@ -2,8 +2,11 @@ import { social, bio } from "@/lib/data";
 
 export default function Hero() {
   return (
-    <section className="min-h-[calc(100vh-4rem)] flex items-center bg-base">
-      <div className="mx-auto w-full max-w-[1280px] px-6 md:px-10 xl:px-16 py-20">
+    <section className="hero-gradient relative min-h-[calc(100vh-4rem)] flex items-center overflow-hidden">
+      {/* Noise overlay */}
+      <div className="hero-noise pointer-events-none" aria-hidden="true" />
+
+      <div className="relative mx-auto w-full max-w-[1280px] px-6 md:px-10 xl:px-16 py-20">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#FF4D00] mb-6">
           Bengaluru, India
         </p>
