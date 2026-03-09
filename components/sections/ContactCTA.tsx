@@ -9,67 +9,50 @@ interface ContactCTAProps {
 
 export default function ContactCTA({ availableForWork = true }: ContactCTAProps) {
   return (
-    <section id="contact" className="py-24 bg-[#FFF0EB]">
+    <section id="contact" className="py-24 bg-base">
       <div className="mx-auto max-w-[1280px] px-6 md:px-10 xl:px-16">
         <FadeIn>
-          <div className="flex flex-col items-start gap-8">
-            {availableForWork && (
-              <Badge className="bg-[#FF4D00]/10 text-[#FF4D00] border-[#FF4D00]/20 font-semibold uppercase tracking-widest text-[10px] px-3 py-1.5 rounded-full">
-                Open to opportunities
-              </Badge>
-            )}
+          <div
+            className="relative overflow-hidden rounded-3xl"
+            style={{
+              backgroundImage: "url('/images/contact-bg.jpg')",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          >
+            {/* Dark overlay for contrast */}
+            <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
 
-            <h2 className="font-display font-black text-ink leading-tight text-[2.5rem] sm:text-[3.5rem] md:text-[4rem] xl:text-[5rem]">
-              Let&apos;s work<br />together.
-            </h2>
+            {/* Content */}
+            <div className="relative flex flex-col items-start gap-8 px-10 py-16 md:px-16 md:py-20">
+              {availableForWork && (
+                <Badge className="bg-white/20 text-white border-white/40 font-semibold uppercase tracking-widest text-[10px] px-4 py-3 rounded-full backdrop-blur-md shadow-sm">
+                  Open to opportunities
+                </Badge>
+              )}
 
-            <MagneticButton>
-              {social.email ? (
-                <a
-                  href={`mailto:${social.email}`}
-                  className="inline-flex items-center gap-3 font-display text-base md:text-xl font-bold text-[#FF4D00] hover:gap-5 transition-all duration-300 group break-all min-w-0"
-                >
-                  <span className="border-b-2 border-[#FF4D00] leading-none pb-1 break-all">
-                    {social.email}
-                  </span>
-                  <span className="text-2xl group-hover:translate-x-2 transition-transform duration-300 flex-shrink-0">→</span>
-                </a>
-              ) : (
-                <p className="font-display text-xl font-bold text-ink/40">
-                  Email coming soon
-                </p>
-              )}
-            </MagneticButton>
+              <h2 className="font-display font-black text-white leading-[1.2] text-[2.5rem] sm:text-[3.5rem] md:text-[4rem] xl:text-[5rem]">
+                Let&apos;s work<br />together.
+              </h2>
 
-            <div className="flex items-center gap-6 mt-2">
-              <a
-                href={social.behance}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold text-ink/60 hover:text-ink transition-colors hover:scale-105 inline-block"
-              >
-                Behance
-              </a>
-              {social.linkedin && (
-                <a
-                  href={social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-ink/60 hover:text-ink transition-colors hover:scale-105 inline-block"
-                >
-                  LinkedIn
-                </a>
-              )}
-              {social.medium && (
-                <a
-                  href={social.medium}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-ink/60 hover:text-ink transition-colors hover:scale-105 inline-block"
-                >
-                  Medium
-                </a>
-              )}
+              <MagneticButton>
+                {social.email ? (
+                  <a
+                    href={`mailto:${social.email}`}
+                    className="inline-flex items-center gap-3 font-display text-base md:text-xl font-bold text-white hover:gap-5 transition-all duration-300 group break-all min-w-0"
+                  >
+                    <span className="border-b-2 border-white leading-none pb-1 break-all">
+                      {social.email}
+                    </span>
+                    <span className="text-2xl group-hover:translate-x-2 transition-transform duration-300 flex-shrink-0">→</span>
+                  </a>
+                ) : (
+                  <p className="font-display text-xl font-bold text-white/60">
+                    Email coming soon
+                  </p>
+                )}
+              </MagneticButton>
+
             </div>
           </div>
         </FadeIn>

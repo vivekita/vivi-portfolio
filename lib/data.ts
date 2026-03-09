@@ -7,9 +7,9 @@ export const projects: Project[] = [
     company: "Revrag",
     duration: "Oct 2024 – Present",
     description:
-      "Product design for an AI sales agent platform built for contact centres.",
+      "Designed the end-to-end product experience for an AI-powered sales agent platform — from onboarding to the core agent configuration interface used by contact centre teams.",
     tags: ["Product Design", "AI SaaS", "B2B"],
-    thumbnail: "",
+    thumbnail: "/images/projects/revrag-cover.png",
     accentColor: "#FF4D00",
     caseStudy: {
       role: "Product Designer",
@@ -25,13 +25,34 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "inkle",
+    title: "Inkle",
+    company: "Inkle",
+    duration: "Jul 2022 – Sep 2024",
+    description: "Led product design across Inkle's suite of financial tools — helping global startups manage US banking, bookkeeping, and compliance from a single, intuitive platform.",
+    tags: ["Product Design", "FinTech", "SaaS"],
+    thumbnail: "/images/projects/inkle-cover.jpg",
+    accentColor: "#0EA5E9",
+    caseStudy: {
+      role: "Product Designer",
+      timeline: "Jul 2022 – Sep 2024",
+      tools: [],
+      overview: "Designed end-to-end product experiences for Inkle's suite of financial tools — helping global startups manage US banking, bookkeeping, and compliance from one place.",
+      problem: "", // TODO
+      goals: [], // TODO
+      process: [], // TODO
+      finalImages: [], // TODO
+      outcome: "", // TODO
+    },
+  },
+  {
     slug: "getogether",
     title: "Getogether",
     company: "Hackathon",
     duration: "2024",
-    description: "Plan and share your events with ease.",
+    description: "A mobile app designed at a hackathon to bring event planning into one place — letting hosts create events, manage vendors, and keep guests in the loop with minimal friction.",
     tags: ["Product Design", "Mobile", "Hackathon"],
-    thumbnail: "",
+    thumbnail: "/images/projects/getogether-cover.jpg",
     accentColor: "#7C3AED",
     caseStudy: {
       role: "Product Designer",

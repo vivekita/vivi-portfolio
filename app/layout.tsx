@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Be_Vietnam_Pro } from "next/font/google";
+import { Space_Grotesk, Be_Vietnam_Pro, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -9,6 +9,12 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "700", "900"],
 });
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -53,11 +59,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${spaceGrotesk.variable} ${beVietnamPro.variable} antialiased bg-base text-ink`}
+        className={`${spaceGrotesk.variable} ${beVietnamPro.variable} ${playfairDisplay.variable} antialiased bg-base text-ink`}
       >
         <Navbar />
         <PageTransition>
-          <main className="pt-16">{children}</main>
+          <main>{children}</main>
         </PageTransition>
         <Footer />
       </body>

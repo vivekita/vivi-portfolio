@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { social } from "@/lib/data";
-import { cn } from "@/lib/utils";
 
 const navLinks = [
   { href: "#work", label: "Work" },
@@ -16,27 +16,34 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-base/90 backdrop-blur-sm border-b border-border">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-6 md:px-10 xl:px-16">
+    <header className="fixed top-4 left-0 right-0 z-50 flex flex-col items-center px-4">
+      {/* Floating pill */}
+      <div className="w-full max-w-2xl rounded-2xl border border-white/30 bg-white/20 backdrop-blur-md shadow-lg shadow-black/5 px-5 h-14 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="font-display text-base font-bold text-ink tracking-tight hover:text-[#FF4D00] transition-colors">
-          Vivekita Banyal
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/images/logo.svg"
+            alt="Vivekita Banyal"
+            width={120}
+            height={32}
+            className="h-8 w-auto"
+          />
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-6">
           {navLinks.map(({ href, label }) => (
             <a
               key={href}
               href={href}
-              className="text-sm font-medium text-ink/60 hover:text-ink transition-colors"
+              className="text-sm font-medium text-ink/70 hover:text-ink transition-colors"
             >
               {label}
             </a>
           ))}
           <a
             href={`mailto:${social.email}`}
-            className="inline-flex items-center justify-center rounded-full bg-[#FF4D00] hover:bg-[#e04400] text-white text-sm font-semibold px-5 h-9 transition-colors"
+            className="inline-flex items-center justify-center rounded-full bg-ink hover:bg-ink/80 text-white text-xs font-semibold px-4 h-8 transition-colors"
           >
             Get in touch
           </a>
@@ -44,7 +51,7 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden p-2 -mr-2 text-ink"
+          className="md:hidden p-1 text-ink"
           onClick={() => setOpen(!open)}
           aria-label={open ? "Close menu" : "Open menu"}
         >
@@ -52,9 +59,9 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu — drops below the pill */}
       {open && (
-        <div className="md:hidden border-t border-border bg-base px-6 py-6 flex flex-col gap-5">
+        <div className="mt-2 w-full max-w-2xl rounded-2xl border border-white/30 bg-white/70 backdrop-blur-md shadow-lg shadow-black/5 px-6 py-6 flex flex-col gap-5">
           {navLinks.map(({ href, label }) => (
             <a
               key={href}

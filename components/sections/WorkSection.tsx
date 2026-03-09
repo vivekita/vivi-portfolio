@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Tag from "@/components/ui/Tag";
 import FadeIn from "@/components/motion/FadeIn";
 import type { Project } from "@/lib/types";
@@ -29,41 +30,51 @@ export default function WorkSection({ projects }: WorkSectionProps) {
               >
                 <div className="flex flex-col md:flex-row rounded-2xl border border-border bg-base hover:border-[#FF4D00]/40 transition-colors duration-300 overflow-hidden">
 
-                  {/* Color slab — left */}
+                  {/* Image / color slab — left */}
                   <div
-                    className="w-full md:w-64 xl:w-80 flex-shrink-0 flex items-center justify-center p-10 md:p-12"
+                    className="w-full md:w-72 xl:w-96 flex-shrink-0 relative overflow-hidden min-h-[200px] md:min-h-0"
                     style={{ backgroundColor: project.accentColor + "14" }}
                   >
-                    <span
-                      className="font-display text-[4rem] font-black leading-none select-none"
-                      style={{ color: project.accentColor + "30" }}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                    {project.thumbnail ? (
+                      <Image
+                        src={project.thumbnail}
+                        alt={project.title}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 384px"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span
+                          className="font-display text-[4rem] font-black leading-none select-none"
+                          style={{ color: project.accentColor + "30" }}
+                        >
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Content — right */}
-                  <div className="flex flex-col justify-between p-8 xl:p-10 flex-1 min-w-0">
-                    <div>
-                      <div className="flex items-start justify-between gap-4 mb-3">
+                  <div className="flex flex-col gap-4 p-8 xl:p-10 flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-widest text-ink/40 mb-1">
+                          {project.company} · {project.duration}
+                        </p>
                         <h3 className="font-display text-2xl font-bold text-ink group-hover:text-[#FF4D00] transition-colors">
                           {project.title}
                         </h3>
-                        <span className="text-ink/30 group-hover:text-[#FF4D00] group-hover:translate-x-1 transition-all duration-200 text-xl flex-shrink-0 mt-0.5">
-                          →
-                        </span>
+                        <p className="text-sm text-ink/50 leading-relaxed mt-1">
+                          {project.description}
+                        </p>
                       </div>
-
-                      <p className="text-sm text-ink/40 mb-4">
-                        {project.company} · {project.duration}
-                      </p>
-
-                      <p className="text-sm md:text-base text-ink/70 leading-relaxed max-w-[560px]">
-                        {project.caseStudy.overview || project.description}
-                      </p>
+                      <span className="text-ink/30 group-hover:text-[#FF4D00] group-hover:translate-x-1 transition-all duration-200 text-xl flex-shrink-0 mt-1">
+                        →
+                      </span>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 mt-6">
+                    <div className="flex flex-wrap gap-2">
                       {project.tags.map((tag, i) => (
                         <Tag key={i} label={tag} variant={i % 2 === 0 ? "default" : "accent"} />
                       ))}
